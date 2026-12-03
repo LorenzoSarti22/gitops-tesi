@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prova-latest
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: prova-latest
+  template:
+    metadata:
+      labels:
+        app: prova-latest
+    spec:
+      containers:
+      - name: prova
+        image: nginx:latest
