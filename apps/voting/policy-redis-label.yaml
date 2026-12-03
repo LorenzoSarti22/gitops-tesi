@@ -1,0 +1,25 @@
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
+metadata:
+  name: redis-label
+spec:
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ['apps']
+      apiVersions: ['v1']
+      operations: ['CREATE', 'UPDATE']
+      resources: ['deployments']
+  matchConditions:
+  - name: solo-redis
+    expression: "object.metadata.name == 'redis'"
+  mutations:
+  - patchType: ApplyConfiguration
+    applyConfiguration:
+      expression: >
+        Object{
+          metadata: Object.metadata{
+            labels: Object.metadata.labels{
+              managedBy: "kyverno"
+            }
+          }
+        }
