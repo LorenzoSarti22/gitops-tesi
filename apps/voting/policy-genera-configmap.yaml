@@ -1,0 +1,32 @@
+apiVersion: policies.kyverno.io/v1
+kind: GeneratingPolicy
+metadata:
+  name: genera-configmap-prova
+spec:
+  evaluation:
+    synchronize:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+    - apiGroups: ['apps']
+      apiVersions: ['v1']
+      operations: ['CREATE']
+      resources: ['deployments']
+  matchConditions:
+  - name: solo-prova
+    expression: "object.metadata.name.startsWith('prova-')"
+  variables:
+  - name: nsName
+    expression: "object.metadata.namespace"
+  - name: downstream
+    expression: >-
+      [
+        {
+          "kind": dyn("ConfigMap"),
+          "apiVersion": dyn("v1"),
+          "metadata": dyn({"name": "cfg-" + object.metadata.name}),
+          "data": dyn({"generata-da": "kyverno", "deployment": object.metadata.name})
+        }
+      ]
+  generate:
+  - expression: generator.Apply(variables.nsName, variables.downstream)
