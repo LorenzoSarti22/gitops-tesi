@@ -4,7 +4,7 @@ metadata:
   name: richiedi-non-root
 spec:
   validationActions:
-  - Audit
+  - Deny
   evaluation:
     background:
       enabled: true
