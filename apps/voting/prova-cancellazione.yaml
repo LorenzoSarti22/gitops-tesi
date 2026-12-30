@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prova-cancellazione
+  labels:
+    app: prova-cancellazione
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: prova-cancellazione
+  template:
+    metadata:
+      labels:
+        app: prova-cancellazione
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
